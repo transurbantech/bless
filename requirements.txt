@@ -15,5 +15,11 @@ marshmallow==2.19.2
 pycparser==2.21
 python-dateutil==2.9.0.post0
 s3transfer==0.10.2
+# Python 3.12 removed the stdlib 'distutils' module that marshmallow==2.19.2
+# imports at module load time. A pinned setuptools<81 still vendors and
+# auto-installs a 'distutils' compatibility shim (via a .pth file), which
+# restores that import without any bless code changes. setuptools 81+ drops
+# this shim, so don't bump past the 80.x series without re-validating.
+setuptools==80.10.2
 six==1.16.0
 urllib3==1.26.19
